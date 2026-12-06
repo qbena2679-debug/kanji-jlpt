@@ -1,0 +1,6 @@
+OpenJLPT
+https://github.com/evanclan/OpenJLPT
+Data: vocabulary, kanji, grammar N5-N3.
+License: CC BY-SA 4.0.
+Upstream sources and attribution details: https://github.com/evanclan/OpenJLPT/blob/main/NOTICE.md
+JLPT level note: community-reference levels; JLPT does not publish an official current vocabulary/kanji list.
