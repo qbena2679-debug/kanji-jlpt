@@ -1,106 +1,466 @@
+
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101b35"><meta name="description" content="Belajar kosakata, kanji, dan tata bahasa JLPT N5-N3 dalam bahasa Indonesia.">
-<link rel="manifest" href="manifest.webmanifest">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b35">
 <title>KANJI JLPT — Belajar Jepang</title>
 <style>
-:root{--bg:#f4f6fb;--panel:#fff;--ink:#17233e;--muted:#77819a;--navy:#101b35;--blue:#536dfe;--mint:#dff5f0;--line:#e7eaf2;--good:#16856b;--bad:#d94d5c;--shadow:0 12px 34px #18264a10}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-body.dark{--bg:#0d1425;--panel:#17223a;--ink:#edf2ff;--muted:#a5b1cb;--navy:#080f20;--line:#2b3854;--shadow:0 12px 34px #0003}
-button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:1120px;margin:auto;min-height:100vh;padding-bottom:92px}
-header{background:var(--navy);color:#fff;padding:22px 22px 25px;border-radius:0 0 26px 26px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;letter-spacing:.12em}.brand span{color:#93e0d6}.top-actions{display:flex;gap:8px}
-.hero{margin-top:24px;max-width:680px}.hero small{color:#9eadd0;letter-spacing:.12em;font-weight:800}.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.12;margin:8px 0}.hero p{color:#bdc8df;margin:0}
-main{padding:20px 20px 0}.view{display:none}.view.active{display:block}.head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:18px 0 13px}.head h2{font-size:20px;margin:0}.head p{font-size:13px;color:var(--muted);margin:3px 0 0}
-.stats,.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.stat,.panel,.level,.item,.flash{background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
-.stat{padding:14px}.stat b{font-size:24px;display:block}.stat span{font-size:12px;color:var(--muted)}
-.level{padding:16px;text-align:left;color:var(--ink)}.level .jp{font-size:25px;font-weight:900}.level h3{margin:3px 0}.level p{font-size:12px;color:var(--muted);margin:0 0 10px}.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
-.panel{padding:16px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}input,select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:11px 12px;min-width:0}input:focus,select:focus{outline:2px solid #536dfe55}.search{flex:1;min-width:180px}
-.btn{border-radius:11px;padding:10px 14px;font-weight:750;background:#edf0ff;color:#4055d8}.btn.primary{background:var(--blue);color:white}.btn.dark{background:var(--navy);color:white}.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
-.pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}.pill{border-radius:30px;padding:7px 12px;background:var(--line);color:var(--muted);font-size:12px;font-weight:750}.pill.active{background:var(--navy);color:white}
-.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item{box-shadow:none;padding:13px;display:flex;gap:12px;align-items:flex-start}.glyph{font-size:27px;font-weight:900;min-width:60px;text-align:center}.item-main{flex:1;min-width:0}.item-main b{display:block}.muted{color:var(--muted);font-size:12px}.meaning{margin-top:3px}.sample{margin-top:7px;font-size:13px}.item-actions{display:flex;flex-direction:column;gap:4px}.iconbtn{background:transparent;color:var(--muted);padding:4px;font-size:19px}.iconbtn.on{color:#e3a72c}
-.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}.navin{max-width:1120px;margin:auto;display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}.nav button{background:transparent;color:var(--muted);font-size:11px;font-weight:750;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:55px}.nav button strong{font-size:19px}.nav button.active{color:var(--blue)}
-.quiz{max-width:650px;margin:auto}.qcard{background:var(--navy);color:#fff;border-radius:18px;padding:22px;text-align:center;margin:14px 0}.qcard h2{font-size:31px;margin:8px}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.answer{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:15px 10px;font-size:20px;font-weight:800}.answer.correct{border:2px solid var(--good);background:#16856b18}.answer.wrong{border:2px solid var(--bad);background:#d94d5c18}.feedback{text-align:center;min-height:35px;padding:10px;font-weight:750}.flash{text-align:center;padding:25px}.flash .big{font-size:44px;font-weight:900;margin:12px}.empty{text-align:center;color:var(--muted);padding:30px 12px}.detail{padding:18px}.detail h2{text-align:center;font-size:40px;margin:4px}.detail .reading{text-align:center;color:var(--muted)}
-footer{text-align:center;color:var(--muted);font-size:11px;margin:25px 0 5px}
-@media(max-width:680px){main{padding:13px}.levels{gap:7px}.level{padding:11px}.level .jp{font-size:21px}.level h3{font-size:14px}.stats .stat{padding:11px}.stat b{font-size:21px}.list{grid-template-columns:1fr}.item{padding:11px}.hero{margin-top:20px}}
-</style></head>
-<body><div class="app">
-<header><div class="top"><div class="brand">KANJI <span>JLPT</span></div><div class="top-actions"><button class="btn ghost" id="themeBtn">☾</button><button class="btn ghost" id="installBtn" hidden>＋ Pasang</button></div></div>
-<div class="hero"><small>日本語を勉強しよう</small><h1>Belajar bahasa Jepang,<br>lebih terarah.</h1><p>Kosakata, kanji, tata bahasa, flashcard, kuis, dan progres belajar JLPT N5–N3.</p></div></header>
+:root{--bg:#f3f5fa;--card:#fff;--ink:#18233d;--muted:#6f7890;--line:#e3e7f0;--blue:#536dfe;--navy:#101b35}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+body.gelap{--bg:#0d1425;--card:#17223a;--ink:#edf2ff;--muted:#a5b1cb;--line:#2b3854;--navy:#080f20}
+header{background:var(--navy);color:white;padding:22px max(18px,calc((100% - 1050px)/2));border-radius:0 0 24px 24px}
+header b{letter-spacing:3px}
+header h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:20px 0 8px}
+header p{color:#c4cee2;margin:0}
+main{max-width:1050px;margin:auto;padding:18px}
+.baris{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:10px}
+.kartu{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px}
+.angka{font-size:26px;font-weight:850}
+.kecil{font-size:12px;color:var(--muted)}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 13px;background:#e9edff;color:#354bc8;font-weight:700}
+button.utama{background:var(--blue);color:white}
+button.aktif{background:var(--navy);color:white}
+input,select{padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-width:0}
+input{flex:1;min-width:180px}
+.halaman{display:none}
+.halaman.aktif{display:block}
+.menu{display:flex;gap:6px;overflow:auto;padding:8px 0 14px}
+.menu button{white-space:nowrap}
+.menu .sisi{margin-left:auto}
+.kata{display:flex;gap:12px;align-items:flex-start}
+.kanji{font-size:30px;font-weight:900;min-width:58px;text-align:center}
+.isi{flex:1;min-width:0}
+.arti{margin-top:4px}
+.contoh{font-size:13px;margin-top:8px}
+.pilihan{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.pilihan button{font-size:20px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.pilihan button:disabled{opacity:1}
+.benar{border:2px solid #15936f!important}
+.salah{border:2px solid #d34b5a!important}
+.kosong{text-align:center;padding:24px;color:var(--muted)}
+.progres{height:7px;background:var(--line);border-radius:9px;overflow:hidden}
+.progres i{display:block;height:100%;background:var(--blue)}
+@media(max-width:600px){main{padding:12px}.grid{grid-template-columns:1fr}.menu button{font-size:12px;padding:9px}}
+</style>
+</head>
+<body>
+<header>
+<b>KANJI <span style="color:#91ded4">JLPT</span></b>
+<h1>Belajar bahasa Jepang<br>lebih terarah.</h1>
+<p>Kosakata, kanji, tata bahasa, kuis, dan kartu hafalan JLPT N5–N3.</p>
+</header>
 <main>
-<section id="home" class="view active">
-<div class="head"><div><h2>Ringkasan belajar</h2><p>Data belajarmu tersimpan di perangkat ini</p></div><span class="muted" id="loadStatus">Memuat data…</span></div>
-<div class="stats"><div class="stat"><b id="wordCount">—</b><span>Kosakata tersedia</span></div><div class="stat"><b id="masteredCount">0</b><span>Sudah dipelajari</span></div><div class="stat"><b id="accuracy">0%</b><span>Akurasi kuis</span></div></div>
-<div class="head"><div><h2>Pilih level</h2><p>Mulai dari N5 atau lanjutkan levelmu</p></div></div>
-<div class="levels">
-<button class="level" onclick="openLevel('N5')"><div class="jp">初級</div><h3>JLPT N5</h3><p>Pemula</p><div class="bar"><i id="pN5" style="width:0%"></i></div><small class="muted" id="cN5">0 dipelajari</small></button>
-<button class="level" onclick="openLevel('N4')"><div class="jp">中級</div><h3>JLPT N4</h3><p>Dasar-menengah</p><div class="bar"><i id="pN4" style="width:0%"></i></div><small class="muted" id="cN4">0 dipelajari</small></button>
-<button class="level" onclick="openLevel('N3')"><div class="jp">上級</div><h3>JLPT N3</h3><p>Menengah</p><div class="bar"><i id="pN3" style="width:0%"></i></div><small class="muted" id="cN3">0 dipelajari</small></button>
+<nav class="menu">
+<button class="aktif" data-h="beranda">Beranda</button>
+<button data-h="kosakata">Kosakata</button>
+<button data-h="kanji">Kanji</button>
+<button data-h="tata">Tata Bahasa</button>
+<button data-h="kuis">Kuis</button>
+<button data-h="kartu">Kartu Hafalan</button>
+<button data-h="favorit">Favorit</button>
+<button data-h="progres">Progres</button>
+<button id="tema" class="sisi">Mode gelap</button>
+</nav>
+
+<section id="beranda" class="halaman aktif">
+<div class="grid">
+<div class="kartu"><div class="angka" id="jumlah">Memuat…</div><div class="kecil">Kosakata tersedia</div></div>
+<div class="kartu"><div class="angka" id="dipelajari">0</div><div class="kecil">Kosakata dipelajari</div></div>
+<div class="kartu"><div class="angka" id="akurasi">0%</div><div class="kecil">Ketepatan kuis</div></div>
 </div>
-<div class="head"><div><h2>Latihan cepat</h2><p>Uji ingatan dengan pilihan ganda</p></div><button class="btn primary" onclick="startQuiz()">Mulai →</button></div>
-<div class="panel"><b>📚 Materi dan sumber</b><p class="muted">Data JLPT disusun komunitas berdasarkan referensi yang umum dipakai. JLPT tidak menerbitkan daftar resmi kosakata/kanji untuk ujian sejak revisi 2010. Lihat sumber dan lisensi di bagian Tentang.</p></div>
+<h2>Pilih tingkat JLPT</h2>
+<div class="grid">
+<button class="kartu" onclick="pilihLevel('N5')"><div class="angka">N5 初級</div><b>Pemula</b><div class="progres"><i id="pN5" style="width:0%"></i></div></button>
+<button class="kartu" onclick="pilihLevel('N4')"><div class="angka">N4 中級</div><b>Dasar-menengah</b><div class="progres"><i id="pN4" style="width:0%"></i></div></button>
+<button class="kartu" onclick="pilihLevel('N3')"><div class="angka">N3 上級</div><b>Menengah</b><div class="progres"><i id="pN3" style="width:0%"></i></div></button>
+</div>
+<div class="kartu">
+<b>Status data</b>
+<p id="status" class="kecil">Sedang mengambil materi. Pastikan perangkat tersambung ke internet.</p>
+<p class="kecil">Data materi berasal dari proyek OpenJLPT. Daftar tingkat merupakan bahan belajar komunitas, bukan daftar resmi soal JLPT.</p>
+</div>
 </section>
-<section id="vocab" class="view">
-<div class="head"><div><h2>Kosakata</h2><p id="vocabSub">Cari berdasarkan kanji, kana, romaji, atau arti</p></div></div>
-<div class="panel"><div class="toolbar"><input id="vSearch" class="search" placeholder="Cari kata / cara baca / arti…"><select id="vLevel"><option value="ALL">Semua level</option><option>N5</option><option>N4</option><option>N3</option></select><select id="vMode"><option value="all">Semua</option><option value="new">Belum dipelajari</option><option value="mastered">Sudah dipelajari</option></select></div><div id="vList" class="list"></div><div class="toolbar" style="justify-content:center;margin-top:14px"><button class="btn" id="moreWords">Muat lebih banyak</button></div></div>
+
+<section id="kosakata" class="halaman">
+<h2>Kosakata</h2>
+<div class="baris">
+<input id="cariKata" placeholder="Cari kanji, cara baca, atau arti…">
+<select id="tingkatKata"><option>Semua tingkat</option><option>N5</option><option>N4</option><option>N3</option></select>
+<select id="statusKata"><option value="semua">Semua</option><option value="baru">Belum dipelajari</option><option value="selesai">Sudah dipelajari</option></select>
+</div>
+<p class="kecil" id="hasilKata"></p>
+<div id="daftarKata" class="grid"></div>
+<button id="tambahKata">Tampilkan lebih banyak</button>
 </section>
-<section id="kanji" class="view"><div class="head"><div><h2>Kanji</h2><p>Onyomi, kunyomi, arti, jumlah goresan</p></div></div><div class="panel"><div class="toolbar"><input id="kSearch" class="search" placeholder="Cari kanji atau arti…"><select id="kLevel"><option value="ALL">Semua level</option><option>N5</option><option>N4</option><option>N3</option></select></div><div id="kList" class="list"></div></div></section>
-<section id="grammar" class="view"><div class="head"><div><h2>Tata bahasa</h2><p>Pola kalimat dan contoh penggunaan</p></div></div><div class="panel"><div class="toolbar"><input id="gSearch" class="search" placeholder="Cari pola atau arti…"><select id="gLevel"><option value="ALL">Semua level</option><option>N5</option><option>N4</option><option>N3</option></select></div><div id="gList"></div></div></section>
-<section id="quiz" class="view"><div class="head"><div><h2>Kuis kosakata</h2><p>Jawaban ditampilkan sebagai kata Jepang, bukan nomor indeks</p></div></div><div class="panel quiz" id="quizArea"><div class="empty"><b>Siap latihan?</b><br>Tekan mulai untuk mendapatkan soal acak.</div><div style="text-align:center"><button class="btn primary" onclick="startQuiz()">Mulai kuis</button></div></div></section>
-<section id="flash" class="view"><div class="head"><div><h2>Flashcard</h2><p>Ingat arti dan cara baca kata</p></div></div><div class="panel" id="flashArea"><div class="empty">Pilih mulai untuk membuka kartu belajar.</div><div style="text-align:center"><button class="btn primary" onclick="startFlash()">Mulai flashcard</button></div></div></section>
-<section id="saved" class="view"><div class="head"><div><h2>Favorit</h2><p>Kata yang kamu simpan</p></div></div><div class="list" id="savedList"></div></section>
-<section id="progress" class="view"><div class="head"><div><h2>Progres</h2><p>Rekam jejak belajar di perangkat ini</p></div></div><div class="panel" id="progressPanel"></div><div class="panel" style="margin-top:12px"><b>Cadangkan progres</b><p class="muted">Ekspor atau impor data favorit dan kata yang sudah dipelajari.</p><div class="toolbar"><button class="btn" onclick="exportProgress()">Ekspor data</button><label class="btn">Impor data<input type="file" id="importFile" accept="application/json" hidden></label><button class="btn ghost" onclick="resetProgress()">Reset progres</button></div></div></section>
-<section id="about" class="view"><div class="head"><div><h2>Tentang KANJI JLPT</h2><p>Informasi sumber data dan cara penggunaan</p></div></div><div class="panel"><h3>Data dan lisensi</h3><p>Data kosakata, kanji, dan tata bahasa diambil dari proyek OpenJLPT. Dataset OpenJLPT tersedia di bawah lisensi CC BY-SA 4.0, dengan sumber upstream JMdict/EDRDG, KANJIDIC2, daftar komunitas Jonathan Waller, dan Tatoeba untuk contoh kalimat.</p><p><a href="https://github.com/evanclan/OpenJLPT" target="_blank" rel="noopener">OpenJLPT — repositori dan atribusi lengkap</a></p><p>Catatan: level JLPT pada daftar komunitas adalah perkiraan referensi belajar, bukan daftar resmi yang diterbitkan JLPT. Arti sumber sebagian besar berbahasa Inggris; padanan Indonesia tersedia untuk kata-kata umum dan dapat diperluas.</p><h3>Audio</h3><p>Gunakan tombol 🔊 pada kosakata untuk mendengar pelafalan melalui suara Jepang di perangkat/browser (jika tersedia).</p><h3>Offline</h3><p>Data di-cache setelah berhasil dimuat pertama kali. Buka setiap level saat online agar materi dapat tersimpan untuk penggunaan offline.</p></div></section>
-<footer>KANJI JLPT · Belajar Jepang dalam bahasa Indonesia</footer>
-</main></div>
-<nav class="nav"><div class="navin">
-<button class="active" data-view="home" onclick="showView('home',this)"><strong>⌂</strong>Beranda</button>
-<button data-view="vocab" onclick="showView('vocab',this)"><strong>文</strong>Kosakata</button>
-<button data-view="kanji" onclick="showView('kanji',this)"><strong>漢</strong>Kanji</button>
-<button data-view="grammar" onclick="showView('grammar',this)"><strong>文法</strong>Tata bahasa</button>
-<button data-view="quiz" onclick="showView('quiz',this)"><strong>✦</strong>Kuis</button>
-<button data-view="progress" onclick="showView('progress',this)"><strong>▥</strong>Progres</button>
-</div></nav>
+
+<section id="kanji" class="halaman">
+<h2>Materi Kanji</h2>
+<div class="baris">
+<input id="cariKanji" placeholder="Cari kanji atau arti…">
+<select id="tingkatKanji"><option>Semua tingkat</option><option>N5</option><option>N4</option><option>N3</option></select>
+</div>
+<div id="daftarKanji" class="grid"></div>
+</section>
+
+<section id="tata" class="halaman">
+<h2>Tata Bahasa</h2>
+<div class="baris">
+<input id="cariTata" placeholder="Cari pola tata bahasa…">
+<select id="tingkatTata"><option>Semua tingkat</option><option>N5</option><option>N4</option><option>N3</option></select>
+</div>
+<div id="daftarTata"></div>
+</section>
+
+<section id="kuis" class="halaman">
+<h2>Kuis Kosakata</h2>
+<div class="kartu" id="areaKuis">
+<p>Uji pemahaman kosakata Jepangmu.</p>
+<button class="utama" onclick="mulaiKuis()">Mulai kuis</button>
+</div>
+</section>
+
+<section id="kartu" class="halaman">
+<h2>Kartu Hafalan</h2>
+<div class="kartu" id="areaKartu">
+<div class="kosong">Tekan tombol mulai untuk mengambil kartu.</div>
+<button class="utama" onclick="mulaiKartu()">Mulai</button>
+</div>
+</section>
+
+<section id="favorit" class="halaman">
+<h2>Kosakata Favorit</h2>
+<div id="daftarFavorit" class="grid"></div>
+</section>
+
+<section id="progres" class="halaman">
+<h2>Progres Belajar</h2>
+<div class="kartu" id="ringkasan"></div>
+<div class="kartu">
+<b>Simpan atau pindahkan progres</b>
+<p class="kecil">Unduh data progres atau pulihkan dari berkas cadangan.</p>
+<div class="baris">
+<button onclick="ekspor()">Ekspor progres</button>
+<label><button>Impor progres<input id="impor" type="file" accept="application/json" hidden></button></label>
+<button onclick="hapusProgres()">Hapus progres</button>
+</div>
+</div>
+</section>
+</main>
+
 <script>
-const $ = id => document.getElementById(id);
-const CDN='https://cdn.jsdelivr.net/gh/evanclan/OpenJLPT@main/data/json/';
-const levels=['n5','n4','n3']; let vocab=[],kanji=[],grammar=[],vShown=80,quizItem=null,flashItem=null,flashBack=false;
-const state=loadState();
-function loadState(){try{return JSON.parse(localStorage.getItem('kj_v2')||'{"mastered":[],"favorites":[],"right":0,"total":0}')}catch{return {mastered:[],favorites:[],right:0,total:0}}}
-function save(){localStorage.setItem('kj_v2',JSON.stringify(state));updateStats()}
-function id(w){return w.id||w.word||w.character}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-const idGloss={
-"to eat":"makan","to drink":"minum","to go":"pergi","to come":"datang","to see":"melihat","to watch":"menonton","to hear":"mendengar","to listen":"mendengarkan","to read":"membaca","to write":"menulis","to speak":"berbicara","to say":"mengatakan","to do":"melakukan","to make":"membuat","to buy":"membeli","to sell":"menjual","to meet":"bertemu","to know":"tahu; mengetahui","to understand":"mengerti; memahami","to think":"berpikir","to work":"bekerja","to study":"belajar","to learn":"mempelajari","to teach":"mengajar","to sleep":"tidur","to wake up":"bangun tidur","to get up":"bangun","to wait":"menunggu","to use":"menggunakan","to make a phone call":"menelepon","to return":"kembali; mengembalikan","to enter":"masuk","to leave":"keluar; meninggalkan","to open":"membuka","to close":"menutup","to begin":"memulai","to start":"mulai","to finish":"selesai; menyelesaikan","to stop":"berhenti","to run":"berlari","to walk":"berjalan","to swim":"berenang","to play":"bermain","to love":"mencintai","to like":"suka","to hate":"benci","to want":"ingin","to need":"membutuhkan","to help":"membantu","to borrow":"meminjam","to lend":"meminjamkan","to give":"memberi","to receive":"menerima","to send":"mengirim","to call":"memanggil; menelepon","to live":"tinggal; hidup","to die":"meninggal","to be":"ada; berada","person":"orang","people":"orang-orang","friend":"teman","family":"keluarga","school":"sekolah","student":"pelajar; mahasiswa","teacher":"guru","book":"buku","water":"air","food":"makanan","drink":"minuman","house":"rumah","home":"rumah","car":"mobil","train":"kereta","station":"stasiun","time":"waktu","today":"hari ini","tomorrow":"besok","yesterday":"kemarin","morning":"pagi","afternoon":"siang; sore","night":"malam","day":"hari","week":"minggu","month":"bulan","year":"tahun","money":"uang","work":"pekerjaan","company":"perusahaan","Japan":"Jepang","Japanese":"bahasa Jepang; orang Jepang","language":"bahasa","country":"negara","city":"kota","place":"tempat","weather":"cuaca","rain":"hujan","snow":"salju","sun":"matahari","sky":"langit","mountain":"gunung","river":"sungai","sea":"laut","beautiful":"indah; cantik","big":"besar","small":"kecil","new":"baru","old":"lama; tua","good":"baik; bagus","bad":"buruk","many":"banyak","few":"sedikit","hot":"panas","cold":"dingin","happy":"senang","sad":"sedih","important":"penting","necessary":"perlu; penting","easy":"mudah","difficult":"sulit","interesting":"menarik","busy":"sibuk","free":"gratis; bebas","expensive":"mahal","cheap":"murah","fast":"cepat","slow":"lambat","early":"awal; lebih cepat","late":"terlambat","strong":"kuat","weak":"lemah","safe":"aman","dangerous":"berbahaya","love":"cinta","reason":"alasan; penyebab","result":"hasil","problem":"masalah","question":"pertanyaan","answer":"jawaban","meaning":"arti; makna","word":"kata","name":"nama","number":"angka; nomor","thing":"benda; hal","person; people":"orang","company; firm":"perusahaan","society":"masyarakat","economy":"ekonomi","environment":"lingkungan","relationship":"hubungan","opinion":"pendapat","experience":"pengalaman","culture":"budaya","history":"sejarah","future":"masa depan","past":"masa lalu","present":"masa kini; hadiah"
+const $=x=>document.getElementById(x);
+const asal='https://cdn.jsdelivr.net/gh/evanclan/OpenJLPT@main/data/json/';
+let kosakata=[],kanji=[],tata=[],batas=80,soal=null,kartu=null,balik=false;
+
+let data;
+try{data=JSON.parse(localStorage.getItem('kanji_jlpt_id')||'{}')}
+catch{data={}}
+data.dipelajari=data.dipelajari||[];
+data.favorit=data.favorit||[];
+data.benar=data.benar||0;
+data.total=data.total||0;
+
+const simpan=()=>localStorage.setItem('kanji_jlpt_id',JSON.stringify(data));
+
+const aman=s=>String(s??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+
+const kamus={
+'to eat':'makan','to drink':'minum','to go':'pergi','to come':'datang',
+'to see':'melihat','to watch':'menonton','to hear':'mendengar',
+'to listen':'mendengarkan','to read':'membaca','to write':'menulis',
+'to speak':'berbicara','to say':'mengatakan','to do':'melakukan',
+'to make':'membuat','to buy':'membeli','to sell':'menjual',
+'to meet':'bertemu','to know':'mengetahui','to understand':'memahami',
+'to think':'berpikir','to work':'bekerja','to study':'belajar',
+'to learn':'mempelajari','to teach':'mengajar','to sleep':'tidur',
+'to wake up':'bangun tidur','to wait':'menunggu','to use':'menggunakan',
+'to return':'kembali','to enter':'masuk','to leave':'keluar',
+'to open':'membuka','to close':'menutup','to begin':'memulai',
+'to finish':'menyelesaikan','to stop':'berhenti','to run':'berlari',
+'to walk':'berjalan','to swim':'berenang','to play':'bermain',
+'to like':'menyukai','to want':'menginginkan','to help':'membantu',
+'to borrow':'meminjam','to lend':'meminjamkan','to give':'memberi',
+'to receive':'menerima','person':'orang','people':'orang-orang',
+'friend':'teman','family':'keluarga','school':'sekolah',
+'student':'pelajar','teacher':'guru','book':'buku','water':'air',
+'food':'makanan','drink':'minuman','house':'rumah','home':'rumah',
+'car':'mobil','train':'kereta','station':'stasiun','time':'waktu',
+'today':'hari ini','tomorrow':'besok','yesterday':'kemarin',
+'morning':'pagi','afternoon':'siang atau sore','night':'malam',
+'day':'hari','week':'minggu','month':'bulan','year':'tahun',
+'money':'uang','Japan':'Jepang','Japanese':'bahasa Jepang; orang Jepang',
+'language':'bahasa','country':'negara','city':'kota','place':'tempat',
+'weather':'cuaca','rain':'hujan','snow':'salju','sun':'matahari',
+'mountain':'gunung','river':'sungai','sea':'laut','beautiful':'indah; cantik',
+'big':'besar','small':'kecil','new':'baru','old':'lama; tua',
+'good':'baik; bagus','bad':'buruk','many':'banyak','few':'sedikit',
+'hot':'panas','cold':'dingin','happy':'senang','sad':'sedih',
+'important':'penting','easy':'mudah','difficult':'sulit',
+'interesting':'menarik','busy':'sibuk','expensive':'mahal',
+'cheap':'murah','fast':'cepat','slow':'lambat','early':'lebih awal',
+'late':'terlambat','strong':'kuat','weak':'lemah','problem':'masalah',
+'question':'pertanyaan','answer':'jawaban','meaning':'arti',
+'word':'kata','name':'nama','number':'angka atau nomor',
+'thing':'benda atau hal','company':'perusahaan','society':'masyarakat',
+'economy':'ekonomi','environment':'lingkungan','relationship':'hubungan',
+'opinion':'pendapat','experience':'pengalaman','culture':'budaya',
+'history':'sejarah','future':'masa depan','past':'masa lalu'
 };
-function meaning(w){let arr=w.meanings||[];return arr.map(x=>idGloss[x]||x).join(' / ')}
-async function loadData(){let failed=0;for(const l of levels){for(const kind of ['vocab','kanji','grammar']){try{let r=await fetch(CDN+kind+'/'+l+'.json');if(!r.ok)throw Error(r.status);let data=await r.json();if(kind==='vocab')vocab.push(...data);if(kind==='kanji')kanji.push(...data);if(kind==='grammar')grammar.push(...data)}catch(e){failed++}}}
-$('loadStatus').textContent=failed?'Sebagian data belum termuat':'Data siap';$('wordCount').textContent=vocab.length.toLocaleString('id-ID');renderVocab();renderKanji();renderGrammar();updateStats()}
-function showView(view,btn){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$(view).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');else document.querySelector(`[data-view="${view}"]`)?.classList.add('active');if(view==='saved')renderSaved();if(view==='progress')renderProgress()}
-function openLevel(l){$('vLevel').value=l;showView('vocab');renderVocab()}
-function updateStats(){$('masteredCount').textContent=state.mastered.length;$('accuracy').textContent=(state.total?Math.round(state.right/state.total*100):0)+'%';for(const l of ['N5','N4','N3']){let a=vocab.filter(w=>w.level===l),n=a.filter(w=>state.mastered.includes(id(w))).length;$('p'+l).style.width=(a.length?n/a.length*100:0)+'%';$('c'+l).textContent=n.toLocaleString('id-ID')+' dipelajari'}}
-function vocabCard(w){let key=id(w),fav=state.favorites.includes(key),done=state.mastered.includes(key),ex=w.examples?.[0];return `<article class="item"><div class="glyph">${esc(w.word)}</div><div class="item-main"><b>${esc(w.reading||'')}</b><div class="muted">${esc(w.romaji||'')} · ${w.level}</div><div class="meaning">${esc(meaning(w))}</div>${ex?`<div class="sample">${esc(ex.ja)}<br><span class="muted">${esc(ex.en||'')}</span></div>`:''}<div class="muted" style="margin-top:6px">${done?'✓ Sudah dipelajari':''}</div></div><div class="item-actions"><button class="iconbtn ${fav?'on':''}" onclick="toggleFavorite('${esc(key)}')">${fav?'★':'☆'}</button><button class="iconbtn" onclick="speak('${esc(w.reading||w.word)}')" title="Dengarkan">🔊</button><button class="iconbtn" onclick="markLearned('${esc(key)}')">${done?'↺':'✓'}</button></div></article>`}
-function renderVocab(){let q=$('vSearch').value.toLowerCase(),l=$('vLevel').value,m=$('vMode').value;let arr=vocab.filter(w=>(l==='ALL'||w.level===l)&&(!q||[w.word,w.reading,w.romaji,meaning(w),...(w.meanings||[])].join(' ').toLowerCase().includes(q))&&(m==='all'||(m==='new'?!state.mastered.includes(id(w)):state.mastered.includes(id(w)))));$('vList').innerHTML=arr.slice(0,vShown).map(vocabCard).join('')||'<div class="empty">Tidak ada kosakata yang cocok.</div>';$('moreWords').hidden=arr.length<=vShown;$('vocabSub').textContent=arr.length.toLocaleString('id-ID')+' hasil ditemukan'}
-function toggleFavorite(k){let i=state.favorites.indexOf(k);i<0?state.favorites.push(k):state.favorites.splice(i,1);save();renderVocab();renderSaved()}
-function markLearned(k){let i=state.mastered.indexOf(k);i<0?state.mastered.push(k):state.mastered.splice(i,1);save();renderVocab()}
-function renderSaved(){let arr=vocab.filter(w=>state.favorites.includes(id(w)));$('savedList').innerHTML=arr.map(vocabCard).join('')||'<div class="empty">Belum ada favorit.</div>'}
-function renderKanji(){let q=$('kSearch').value.toLowerCase(),l=$('kLevel').value;let arr=kanji.filter(k=>(l==='ALL'||k.level===l)&&(!q||[k.character,...(k.meanings||[]),...(k.onyomi||[]),...(k.kunyomi||[])].join(' ').toLowerCase().includes(q)));$('kList').innerHTML=arr.slice(0,250).map(k=>`<article class="item"><div class="glyph">${esc(k.character)}</div><div class="item-main"><b>${esc((k.meanings||[]).join(', '))}</b><div class="muted">${k.level} · ${k.strokes} goresan · Radikal ${esc(k.radical||'—')}</div><div class="sample">音読み: ${esc((k.onyomi||[]).join('、')||'—')}<br>訓読み: ${esc((k.kunyomi||[]).join('、')||'—')}</div><div class="muted">Contoh: ${esc((k.words||[]).slice(0,8).join('、'))}</div></div></article>`).join('')||'<div class="empty">Kanji tidak ditemukan.</div>'}
-function renderGrammar(){let q=$('gSearch').value.toLowerCase(),l=$('gLevel').value;let arr=grammar.filter(g=>(l==='ALL'||g.level===l)&&(!q||[g.pattern,g.meaning,g.formation,g.romaji].join(' ').toLowerCase().includes(q)));$('gList').innerHTML=arr.map(g=>`<article class="item" style="margin-bottom:9px"><div class="item-main"><b style="font-size:19px">${esc(g.pattern)}</b><div class="muted">${g.level} · ${esc(g.romaji||'')}</div><div class="meaning">${esc(g.meaning)}</div><div class="sample">Bentuk: ${esc(g.formation||'—')}</div>${(g.examples||[]).slice(0,2).map(e=>`<div class="sample">${esc(e.ja)}<br><span class="muted">${esc(e.en||'')}</span></div>`).join('')}</div></article>`).join('')||'<div class="empty">Pola tidak ditemukan.</div>'}
-function startQuiz(){if(vocab.length<4){$('quizArea').innerHTML='<div class="empty">Data belum siap. Pastikan internet tersedia, lalu muat ulang.</div>';return}let pool=vocab.filter(w=>w.word&&w.reading);quizItem=pool[Math.floor(Math.random()*pool.length)];let distract=pool.filter(w=>id(w)!==id(quizItem)).sort(()=>Math.random()-.5).slice(0,3);let opts=[quizItem,...distract].sort(()=>Math.random()-.5);$('quizArea').innerHTML=`<div class="muted">Pilih kosakata Jepang yang sesuai dengan arti berikut · ${quizItem.level}</div><div class="qcard"><div class="muted" style="color:#c8d3ec">ARTI</div><h2>${esc(meaning(quizItem))}</h2><div style="color:#c8d3ec">${esc((quizItem.meanings||[]).join(' / '))}</div></div><div class="answers">${opts.map((w,i)=>`<button class="answer" data-word="${esc(id(w))}" onclick="answerQuiz(this,'${esc(id(quizItem))}')">${esc(w.word)}<div class="muted">${esc(w.reading)}</div></button>`).join('')}</div><div class="feedback" id="qFeedback"></div><div style="text-align:center"><button class="btn primary" onclick="startQuiz()">Soal berikutnya →</button></div>`}
-function answerQuiz(btn,correctId){let buttons=[...document.querySelectorAll('.answer')];if(buttons.some(b=>b.disabled))return;buttons.forEach(b=>{b.disabled=true;let w=vocab.find(x=>id(x)===b.dataset.word);if(b.dataset.word===correctId)b.classList.add('correct')});let ok=btn.dataset.word===correctId;if(!ok)btn.classList.add('wrong');state.total++;if(ok){state.right++;let w=vocab.find(x=>id(x)===correctId);if(!state.mastered.includes(correctId))state.mastered.push(correctId);$('qFeedback').innerHTML='<span style="color:var(--good)">Benar! '+esc(w.word)+' · '+esc(w.reading)+'</span>'}else{let w=vocab.find(x=>id(x)===correctId);$('qFeedback').innerHTML='<span style="color:var(--bad)">Belum tepat. Jawaban: '+esc(w.word)+' · '+esc(w.reading)+'</span>'}save()}
-function startFlash(){if(!vocab.length)return;flashItem=vocab[Math.floor(Math.random()*vocab.length)];flashBack=false;renderFlash()}
-function renderFlash(){$('flashArea').innerHTML=`<div class="flash" onclick="flipFlash()"><div class="muted">${flashItem.level} · KETUK KARTU UNTUK MEMBALIK</div><div class="big">${esc(flashBack?meaning(flashItem):flashItem.word)}</div><div>${esc(flashBack?flashItem.reading: '••••••')}</div><div class="muted" style="margin-top:12px">${flashBack?esc(flashItem.romaji||''):'Apa arti dan cara bacanya?'}</div></div><div class="toolbar" style="justify-content:center;margin-top:12px"><button class="btn" onclick="flipFlash()">Balik kartu</button><button class="btn primary" onclick="markLearned('${esc(id(flashItem))}');startFlash()">Sudah hafal ✓</button><button class="btn ghost" onclick="startFlash()">Berikutnya →</button><button class="btn ghost" onclick="speak('${esc(flashItem.reading||flashItem.word)}')">🔊 Audio</button></div>`}
-function flipFlash(){flashBack=!flashBack;renderFlash()}
-function speak(text){if(!('speechSynthesis'in window)){alert('Audio tidak didukung browser ini.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=.85;speechSynthesis.speak(u)}
-function renderProgress(){let html=['N5','N4','N3'].map(l=>{let a=vocab.filter(w=>w.level===l),n=a.filter(w=>state.mastered.includes(id(w))).length;return `<div style="margin:14px 0"><div style="display:flex;justify-content:space-between"><b>${l}</b><span class="muted">${n}/${a.length}</span></div><div class="bar"><i style="width:${a.length?n/a.length*100:0}%"></i></div></div>`}).join('');$('progressPanel').innerHTML=html+`<hr style="border:0;border-top:1px solid var(--line)"><p>Jawaban benar: <b>${state.right}</b></p><p>Soal dijawab: <b>${state.total}</b></p><p>Akurasi: <b>${state.total?Math.round(state.right/state.total*100):0}%</b></p><p>Favorit: <b>${state.favorites.length}</b></p>`}
-function exportProgress(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kanji-jlpt-progres.json';a.click();URL.revokeObjectURL(a.href)}
-$('importFile').addEventListener('change',async e=>{try{let d=JSON.parse(await e.target.files[0].text());state.mastered=d.mastered||[];state.favorites=d.favorites||[];state.right=d.right||0;state.total=d.total||0;save();renderProgress();alert('Progres berhasil diimpor.')}catch{alert('File progres tidak valid.')}});
-function resetProgress(){if(confirm('Hapus semua progres belajar di perangkat ini?')){state.mastered=[];state.favorites=[];state.right=0;state.total=0;save();renderProgress();renderVocab()}}
-$('moreWords').onclick=()=>{vShown+=80;renderVocab()};['vSearch','vLevel','vMode'].forEach(x=>$(x).addEventListener('input',()=>{vShown=80;renderVocab()}));['kSearch','kLevel'].forEach(x=>$(x).addEventListener('input',renderKanji));['gSearch','gLevel'].forEach(x=>$(x).addEventListener('input',renderGrammar));
-$('themeBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('kj_theme',document.body.classList.contains('dark')?'dark':'light')};if(localStorage.getItem('kj_theme')==='dark')document.body.classList.add('dark');
-let deferred=null;$('installBtn').addEventListener('click',async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}});window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installBtn').hidden=false});
-if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
-loadData();
-</script></body></html>
+
+function arti(x){
+let a=x.meanings||[];
+return a.map(v=>kamus[v]||'').filter(Boolean).join(' / ')||
+'Terjemahan bahasa Indonesia belum tersedia';
+}
+
+function kunci(x){return String(x.id||x.word||x.character||'')}
+
+async function ambil(){
+let gagal=0;
+for(let tingkat of ['n5','n4','n3']){
+for(let jenis of ['vocab','kanji','grammar']){
+try{
+let r=await fetch(asal+jenis+'/'+tingkat+'.json');
+if(!r.ok)throw 0;
+let d=await r.json();
+if(jenis==='vocab')kosakata.push(...d);
+if(jenis==='kanji')kanji.push(...d);
+if(jenis==='grammar')tata.push(...d);
+}catch{gagal++}
+}
+}
+$('jumlah').textContent=kosakata.length.toLocaleString('id-ID');
+$('status').textContent=gagal?'Sebagian data gagal dimuat. Periksa internet lalu muat ulang halaman.':'Semua data berhasil dimuat.';
+perbarui();gambarKata();gambarKanji();gambarTata();
+}
+
+function perbarui(){
+$('dipelajari').textContent=data.dipelajari.length;
+$('akurasi').textContent=(data.total?Math.round(data.benar/data.total*100):0)+'%';
+for(let l of ['N5','N4','N3']){
+let a=kosakata.filter(x=>x.level===l);
+let n=a.filter(x=>data.dipelajari.includes(kunci(x))).length;
+$('p'+l).style.width=(a.length?n/a.length*100:0)+'%';
+}
+}
+
+function buka(h){
+document.querySelectorAll('.halaman').forEach(x=>x.classList.remove('aktif'));
+$(h).classList.add('aktif');
+document.querySelectorAll('.menu button[data-h]').forEach(x=>x.classList.toggle('aktif',x.dataset.h===h));
+if(h==='favorit')gambarFavorit();
+if(h==='progres')gambarProgres();
+}
+
+document.querySelectorAll('.menu button[data-h]').forEach(b=>b.onclick=()=>buka(b.dataset.h));
+
+function pilihLevel(l){
+$('tingkatKata').value=l;
+buka('kosakata');
+gambarKata();
+}
+
+function kartuKata(x){
+let id=kunci(x);
+let fav=data.favorit.includes(id);
+let done=data.dipelajari.includes(id);
+let ex=x.examples?.[0];
+return `<article class="kartu kata">
+<div class="kanji">${aman(x.word)}</div>
+<div class="isi">
+<b>${aman(x.reading||'')}</b>
+<div class="kecil">${aman(x.romaji||'')} · ${aman(x.level)}</div>
+<div class="arti">${aman(arti(x))}</div>
+${ex?`<div class="contoh">${aman(ex.ja)}</div>`:''}
+<div class="kecil">${done?'✓ Sudah dipelajari':''}</div>
+<div class="baris">
+<button onclick="suara('${aman(x.reading||x.word)}')">🔊 Dengarkan</button>
+<button onclick="tandai('${aman(id)}')">${done?'Batalkan':'Tandai dipelajari'}</button>
+<button onclick="favorit('${aman(id)}')">${fav?'★ Favorit':'☆ Simpan'}</button>
+</div>
+</div>
+</article>`;
+}
+
+function gambarKata(){
+let q=$('cariKata').value.toLowerCase();
+let l=$('tingkatKata').value;
+let s=$('statusKata').value;
+let a=kosakata.filter(x=>
+(l==='Semua tingkat'||x.level===l)&&
+(!q||[x.word,x.reading,x.romaji,arti(x)].join(' ').toLowerCase().includes(q))&&
+(s==='semua'||(s==='baru'?!data.dipelajari.includes(kunci(x)):data.dipelajari.includes(kunci(x))))
+);
+$('hasilKata').textContent=a.length+' kosakata ditemukan';
+$('daftarKata').innerHTML=a.slice(0,batas).map(kartuKata).join('')||'<div class="kosong">Kosakata tidak ditemukan.</div>';
+$('tambahKata').hidden=a.length<=batas;
+}
+
+function tandai(id){
+let i=data.dipelajari.indexOf(id);
+i<0?data.dipelajari.push(id):data.dipelajari.splice(i,1);
+simpan();perbarui();gambarKata();
+}
+
+function favorit(id){
+let i=data.favorit.indexOf(id);
+i<0?data.favorit.push(id):data.favorit.splice(i,1);
+simpan();gambarKata();gambarFavorit();
+}
+
+function gambarFavorit(){
+$('daftarFavorit').innerHTML=kosakata.filter(x=>data.favorit.includes(kunci(x))).map(kartuKata).join('')||'<div class="kosong">Belum ada kosakata favorit.</div>';
+}
+
+function gambarKanji(){
+let q=$('cariKanji').value.toLowerCase();
+let l=$('tingkatKanji').value;
+let a=kanji.filter(x=>(l==='Semua tingkat'||x.level===l)&&[x.character,...(x.meanings||[])].join(' ').toLowerCase().includes(q));
+$('daftarKanji').innerHTML=a.slice(0,250).map(x=>`
+<article class="kartu kata">
+<div class="kanji">${aman(x.character)}</div>
+<div class="isi">
+<b>${aman((x.meanings||[]).map(v=>kamus[v]||'').filter(Boolean).join(' / ')||'Arti bahasa Indonesia belum tersedia')}</b>
+<div class="kecil">${aman(x.level)} · ${aman(x.strokes)} goresan</div>
+<p class="contoh">音読み (bacaan onyomi): ${aman((x.onyomi||[]).join('、')||'—')}<br>訓読み (bacaan kunyomi): ${aman((x.kunyomi||[]).join('、')||'—')}</p>
+<div class="kecil">Contoh kata: ${aman((x.words||[]).slice(0,6).join('、'))}</div>
+</div>
+</article>`).join('')||'<div class="kosong">Kanji tidak ditemukan.</div>';
+}
+
+function gambarTata(){
+let q=$('cariTata').value.toLowerCase();
+let l=$('tingkatTata').value;
+let a=tata.filter(x=>(l==='Semua tingkat'||x.level===l)&&[x.pattern,x.romaji].join(' ').toLowerCase().includes(q));
+$('daftarTata').innerHTML=a.map(x=>`
+<article class="kartu">
+<b style="font-size:21px">${aman(x.pattern)}</b>
+<div class="kecil">${aman(x.level)} · ${aman(x.romaji||'')}</div>
+<p>${aman(x.meaning&&kamus[x.meaning]?kamus[x.meaning]:'Penjelasan bahasa Indonesia belum tersedia')}</p>
+<div class="kecil">Pola: ${aman(x.formation||'—')}</div>
+${(x.examples||[]).slice(0,2).map(e=>`<p>${aman(e.ja)}</p>`).join('')}
+</article>`).join('')||'<div class="kosong">Materi tidak ditemukan.</div>';
+}
+
+function mulaiKuis(){
+if(kosakata.length<4){
+$('areaKuis').innerHTML='Materi belum siap. Muat ulang setelah tersambung ke internet.';
+return;
+}
+soal=kosakata[Math.floor(Math.random()*kosakata.length)];
+let opsi=[soal,...kosakata.filter(x=>kunci(x)!==kunci(soal)).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+$('areaKuis').innerHTML=`
+<div class="kartu">
+<div class="kecil">Pilih kata Jepang yang sesuai dengan arti berikut · ${aman(soal.level)}</div>
+<h2 style="text-align:center">${aman(arti(soal))}</h2>
+</div>
+<div class="pilihan">
+${opsi.map(x=>`<button data-id="${aman(kunci(x))}" onclick="jawab(this)">${aman(x.word)}<div class="kecil">${aman(x.reading)}</div></button>`).join('')}
+</div>
+<p id="umpan" style="text-align:center"></p>
+<button class="utama" onclick="mulaiKuis()">Soal berikutnya</button>`;
+}
+
+function jawab(btn){
+let semua=[...document.querySelectorAll('.pilihan button')];
+if(semua[0].disabled)return;
+semua.forEach(b=>{
+b.disabled=true;
+if(b.dataset.id===kunci(soal))b.classList.add('benar');
+});
+let tepat=btn.dataset.id===kunci(soal);
+if(!tepat)btn.classList.add('salah');
+data.total++;
+if(tepat){
+data.benar++;
+if(!data.dipelajari.includes(kunci(soal)))data.dipelajari.push(kunci(soal));
+$('umpan').textContent='Benar! '+soal.word+' — '+soal.reading;
+}else{
+$('umpan').textContent='Belum tepat. Jawaban: '+soal.word+' — '+soal.reading;
+}
+simpan();perbarui();
+}
+
+function mulaiKartu(){
+if(!kosakata.length)return;
+kartu=kosakata[Math.floor(Math.random()*kosakata.length)];
+balik=false;tampilKartu();
+}
+
+function tampilKartu(){
+$('areaKartu').innerHTML=`
+<div class="kartu" style="text-align:center;padding:28px" onclick="balik=!balik;tampilKartu()">
+<div class="kecil">Ketuk kartu untuk membalik</div>
+<div class="angka" style="font-size:42px">${aman(balik?arti(kartu):kartu.word)}</div>
+<div>${aman(balik?kartu.reading:'Apa arti dan cara bacanya?')}</div>
+</div>
+<div class="baris">
+<button onclick="balik=!balik;tampilKartu()">Balik kartu</button>
+<button class="utama" onclick="tandai('${aman(kunci(kartu))}');mulaiKartu()">Sudah hafal</button>
+<button onclick="mulaiKartu()">Berikutnya</button>
+</div>`;
+}
+
+function gambarProgres(){
+$('ringkasan').innerHTML=`
+<p>Kosakata dipelajari: <b>${data.dipelajari.length}</b></p>
+<p>Favorit: <b>${data.favorit.length}</b></p>
+<p>Jawaban benar: <b>${data.benar}</b></p>
+<p>Jumlah soal: <b>${data.total}</b></p>
+<p>Akurasi: <b>${data.total?Math.round(data.benar/data.total*100):0}%</b></p>`;
+}
+
+function ekspor(){
+let a=document.createElement('a');
+let u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+a.href=u;a.download='progres-kanji-jlpt.json';a.click();URL.revokeObjectURL(u);
+}
+
+$('impor').onchange=async e=>{
+try{
+let d=JSON.parse(await e.target.files[0].text());
+data={...data,...d};simpan();perbarui();gambarProgres();
+alert('Progres berhasil dipulihkan.');
+}catch{alert('Berkas tidak sesuai.')}
+};
+
+function hapusProgres(){
+if(confirm('Hapus semua progres belajar?')){
+data={dipelajari:[],favorit:[],benar:0,total:0};
+simpan();perbarui();gambarProgres();
+}
+}
+
+function suara(t){
+if(!('speechSynthesis'in window)){
+alert('Fitur suara tidak tersedia di peramban ini.');return;
+}
+let u=new SpeechSynthesisUtterance(t);
+u.lang='ja-JP';u.rate=.85;
+speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+
+$('tema').onclick=()=>{
+document.body.classList.toggle('gelap');
+localStorage.setItem('tema_kanji',document.body.classList.contains('gelap')?'gelap':'terang');
+};
+if(localStorage.getItem('tema_kanji')==='gelap')document.body.classList.add('gelap');
+
+['cariKata','tingkatKata','statusKata'].forEach(x=>$(x).addEventListener('input',()=>{
+batas=80;gambarKata();
+}));
+['cariKanji','tingkatKanji'].forEach(x=>$(x).addEventListener('input',gambarKanji));
+['cariTata','tingkatTata'].forEach(x=>$(x).addEventListener('input',gambarTata));
+$('tambahKata').onclick=()=>{batas+=80;gambarKata()};
+
+ambil();
+</script>
+</body>
+</html>
