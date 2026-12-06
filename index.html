@@ -64,6 +64,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin:25px 0 5px}
 <button data-view="progress" onclick="showView('progress',this)"><strong>▥</strong>Progres</button>
 </div></nav>
 <script>
+const $ = id => document.getElementById(id);
 const CDN='https://cdn.jsdelivr.net/gh/evanclan/OpenJLPT@main/data/json/';
 const levels=['n5','n4','n3']; let vocab=[],kanji=[],grammar=[],vShown=80,quizItem=null,flashItem=null,flashBack=false;
 const state=loadState();
